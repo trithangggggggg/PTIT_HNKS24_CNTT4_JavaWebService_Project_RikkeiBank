@@ -47,7 +47,18 @@ public class KycServiceImpl implements KycService {
         User user = currentUserService.getCurrentUser();
 
         KycProfile profile = kycProfileRepository.findByUser(user)
-                .orElse(KycProfile.builder().user(user).status(Status.PENDING).build());
+                .orElse(KycProfile.builder()
+                        .user(user)
+                        .status(Status.PENDING)
+                        .build());
+
+        // Không cho upload lại khi đã xác thực thành công
+        if (profile.getStatus() == Status.CONFIRM) {
+            throw new BusinessException(
+                    "KYC has already been approved",
+                    HttpStatus.BAD_REQUEST
+            );
+        }
 
         String frontUrl = cloudinaryService.uploadFile(frontFile, "kyc");
         String backUrl = cloudinaryService.uploadFile(backFile, "kyc");
@@ -55,6 +66,10 @@ public class KycServiceImpl implements KycService {
         profile.setIdCardFrontUrl(frontUrl);
         profile.setIdCardBackUrl(backUrl);
         profile.setStatus(Status.PENDING);
+
+        // xóa dữ liệu cũ nếu trước đó từng bị từ chối
+        profile.setRejectionReason(null);
+        profile.setVerifiedAt(null);
 
         return toResponse(kycProfileRepository.save(profile));
     }

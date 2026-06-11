@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import ra.project.rikkei_bank_project.model.dto.request.ForgotPasswordRequest;
 import ra.project.rikkei_bank_project.model.dto.request.LoginRequest;
 import ra.project.rikkei_bank_project.model.dto.request.RefreshTokenRequest;
 import ra.project.rikkei_bank_project.model.dto.request.RegisterRequest;
@@ -61,6 +62,19 @@ public class AuthController {
         return new ResponseEntity<>(new ApiDataResponse<>(
                 true,
                 "Đăng xuất thành công",
+                null,
+                null,
+                HttpStatus.OK
+        ), HttpStatus.OK);
+    }
+
+    @PostMapping("/forgot-password")
+    public ResponseEntity<ApiDataResponse<Void>> forgotPassword(
+            @Valid @RequestBody ForgotPasswordRequest request) {
+        authService.forgotPassword(request);
+        return new ResponseEntity<>(new ApiDataResponse<>(
+                true,
+                "Đặt lại mật khẩu thành công",
                 null,
                 null,
                 HttpStatus.OK

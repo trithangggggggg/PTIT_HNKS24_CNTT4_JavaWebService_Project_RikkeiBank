@@ -16,6 +16,8 @@ public interface UserRepository extends JpaRepository<User, Long> {
 
     boolean existsByEmail(String email);
 
+    Optional<User> findByEmail(String email);
+
     @Query("""
         select new ra.project.rikkei_bank_project.model.dto.response.UserResponse(
             u.id, u.username, u.phoneNumber, u.email, u.isActive, u.isKyc, r.name, u.createdAt

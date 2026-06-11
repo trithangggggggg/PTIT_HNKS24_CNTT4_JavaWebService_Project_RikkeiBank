@@ -3,6 +3,7 @@ package ra.project.rikkei_bank_project.service.impl;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import ra.project.rikkei_bank_project.exception.BusinessException;
+import ra.project.rikkei_bank_project.model.dto.request.ForgotPasswordRequest;
 import ra.project.rikkei_bank_project.model.dto.request.LoginRequest;
 import ra.project.rikkei_bank_project.model.dto.request.RefreshTokenRequest;
 import ra.project.rikkei_bank_project.model.dto.request.RegisterRequest;
@@ -156,6 +157,24 @@ public class AuthServiceImpl implements AuthService {
             accountNumber = "9704" + (1000000000L + Math.abs(secureRandom.nextLong() % 9000000000L));
         } while (accountRepository.existsByAccountNumber(accountNumber));
         return accountNumber;
+    }
+
+    @Override
+    @Transactional
+    public void forgotPassword(ForgotPasswordRequest request) {
+        if (!request.getNewPassword().equals(request.getConfirmPassword())) {
+            throw new BusinessException("Mật khẩu xác nhận không khớp", HttpStatus.BAD_REQUEST);
+        }
+        User user = userRepository.findByEmail(request.getEmail())
+                .orElseThrow(() -> new BusinessException("Email không tồn tại", HttpStatus.NOT_FOUND));
+        if (!user.getPhoneNumber().equals(request.getPhoneNumber())) {
+            throw new BusinessException("Số điện thoại không khớp", HttpStatus.BAD_REQUEST);
+        }
+        if (!Boolean.TRUE.equals(user.getIsActive())) {
+            throw new BusinessException("Tài khoản đã bị khóa", HttpStatus.FORBIDDEN);
+        }
+        user.setPassword(passwordEncoder.encode(request.getNewPassword()));
+        userRepository.save(user);
     }
 }
 
