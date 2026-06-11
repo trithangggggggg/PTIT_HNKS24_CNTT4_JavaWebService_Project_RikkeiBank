@@ -1,0 +1,74 @@
+> Task :compileJava UP-TO-DATE
+> Task :processResources UP-TO-DATE
+> Task :classes UP-TO-DATE
+> Task :resolveMainClassName
+
+> Task :bootRun
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.6)
+
+2026-06-10T10:11:23.880+07:00  INFO 13388 --- [rikkei_bank_project] [  restartedMain] r.p.r.RikkeiBankProjectApplication       : Starting RikkeiBankProjectApplication using Java 21.0.11 with PID 13388 (C:\Users\trith\OneDrive\Desktop\RIKKEI\JavaWebService\Project\rikkei_bank_project\build\classes\java\main started by trith in C:\Users\trith\OneDrive\Desktop\RIKKEI\JavaWebService\Project\rikkei_bank_project)
+2026-06-10T10:11:23.884+07:00  INFO 13388 --- [rikkei_bank_project] [  restartedMain] r.p.r.RikkeiBankProjectApplication       : No active profile set, falling back to 1 default profile: "default"
+2026-06-10T10:11:23.936+07:00  INFO 13388 --- [rikkei_bank_project] [  restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-06-10T10:11:23.936+07:00  INFO 13388 --- [rikkei_bank_project] [  restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-06-10T10:11:24.796+07:00  INFO 13388 --- [rikkei_bank_project] [  restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-06-10T10:11:24.895+07:00  INFO 13388 --- [rikkei_bank_project] [  restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 90 ms. Found 8 JPA repository interfaces.
+2026-06-10T10:11:25.547+07:00  INFO 13388 --- [rikkei_bank_project] [  restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2026-06-10T10:11:25.561+07:00  INFO 13388 --- [rikkei_bank_project] [  restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-06-10T10:11:25.562+07:00  INFO 13388 --- [rikkei_bank_project] [  restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.21]
+2026-06-10T10:11:25.605+07:00  INFO 13388 --- [rikkei_bank_project] [  restartedMain] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 1668 ms
+2026-06-10T10:11:25.754+07:00  INFO 13388 --- [rikkei_bank_project] [  restartedMain] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-06-10T10:11:25.808+07:00  INFO 13388 --- [rikkei_bank_project] [  restartedMain] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.2.12.Final
+2026-06-10T10:11:26.476+07:00  INFO 13388 --- [rikkei_bank_project] [  restartedMain] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-06-10T10:11:26.548+07:00  INFO 13388 --- [rikkei_bank_project] [  restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-06-10T10:11:26.986+07:00  INFO 13388 --- [rikkei_bank_project] [  restartedMain] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@4b754ff4
+2026-06-10T10:11:26.988+07:00  INFO 13388 --- [rikkei_bank_project] [  restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-06-10T10:11:27.093+07:00  INFO 13388 --- [rikkei_bank_project] [  restartedMain] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:3306/rikkei_bank?createDatabaseIfNotExist=true]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 8.0.46
+	Default catalog/schema: rikkei_bank/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-06-10T10:11:28.428+07:00  INFO 13388 --- [rikkei_bank_project] [  restartedMain] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-06-10T10:11:28.530+07:00  INFO 13388 --- [rikkei_bank_project] [  restartedMain] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-06-10T10:11:28.603+07:00  INFO 13388 --- [rikkei_bank_project] [  restartedMain] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-06-10T10:11:30.350+07:00  INFO 13388 --- [rikkei_bank_project] [  restartedMain] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name customUserDetailsService
+2026-06-10T10:11:30.541+07:00  WARN 13388 --- [rikkei_bank_project] [  restartedMain] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-06-10T10:11:31.205+07:00  WARN 13388 --- [rikkei_bank_project] [  restartedMain] ConfigServletWebServerApplicationContext : Exception encountered during context initialization - cancelling refresh attempt: org.springframework.context.ApplicationContextException: Failed to start bean 'webServerStartStop'
+2026-06-10T10:11:31.209+07:00  INFO 13388 --- [rikkei_bank_project] [  restartedMain] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-06-10T10:11:31.213+07:00  INFO 13388 --- [rikkei_bank_project] [  restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-06-10T10:11:31.222+07:00  INFO 13388 --- [rikkei_bank_project] [  restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-06-10T10:11:31.230+07:00  INFO 13388 --- [rikkei_bank_project] [  restartedMain] .s.b.a.l.ConditionEvaluationReportLogger : 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+2026-06-10T10:11:31.256+07:00 ERROR 13388 --- [rikkei_bank_project] [  restartedMain] o.s.b.d.LoggingFailureAnalysisReporter   : 
+
+***************************
+APPLICATION FAILED TO START
+***************************
+
+Description:
+
+Web server failed to start. Port 8080 was already in use.
+
+Action:
+
+Identify and stop the process that's listening on port 8080 or configure this application to listen on another port.
+
+
+BUILD SUCCESSFUL in 9s
+4 actionable tasks: 2 executed, 2 up-to-date
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.5.1/userguide/configuration_cache_enabling.html
