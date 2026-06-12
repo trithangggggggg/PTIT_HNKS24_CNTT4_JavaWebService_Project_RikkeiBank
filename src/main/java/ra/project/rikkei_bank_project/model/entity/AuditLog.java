@@ -33,6 +33,8 @@ public class AuditLog {
 
     private String status;
 
+    private Long duration; // milliseconds
+
     private LocalDateTime createdAt;
 
     @PrePersist

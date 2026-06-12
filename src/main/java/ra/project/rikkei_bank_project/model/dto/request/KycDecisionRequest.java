@@ -17,6 +17,7 @@ public class KycDecisionRequest {
     @NotNull
     private Status status;
 
+    // lí do từ chối (nếu có)
     private String rejectionReason;
 }
 
